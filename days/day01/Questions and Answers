@@ -1,0 +1,19 @@
+
+Q1. Why couldn't you start the Microsoft Fabric trial directly with a Gmail or Outlook account?
+
+Answer: Microsoft Fabric requires a work or school account to start a trial. Personal email accounts, such as Gmail or Outlook.com, cannot directly activate the Fabric trial. Therefore, I used an organizational account to activate it.
+
+Q2. Which account owns the Azure subscription, and which account owns the Fabric trial capacity?
+
+Answer:
+
+Azure Subscription: My Azure subscription is associated with my Azure account under the AthNeo organization.
+Microsoft Fabric Trial: My Fabric trial capacity is associated with my organizational account under the partnersolve.com tenant.
+
+These are separate organizational environments.
+
+Q3. What happens to your data when the Microsoft Fabric trial ends?
+
+Answer: When the Fabric trial ends, the trial capacity stops working, and Fabric items may become inaccessible. Microsoft provides a limited retention period for the data.
+
+To continue using Fabric, I need to move my workspace to a paid Fabric capacity or another eligible capacity.
