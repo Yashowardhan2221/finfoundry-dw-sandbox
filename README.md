@@ -20,4 +20,3 @@ Learning journal for Microsoft Fabric, Power BI, Azure and Git.
 
 ![VS Code to Git Connection](days/day01/VS-CODE%20TO%20GIT%20Conneted%20ScreenShot.png)
 
-> Note: Screenshots may contain account or tenant details. Review them before publishing this repository publicly.
