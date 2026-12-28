@@ -1,127 +1,100 @@
 1. What is the difference between git merge and git rebase?
 
-Both commands combine changes from different branches, but they work differently.
+Both are used to combine changes from different branches.
 
-git merge
+Git Merge:
+
 Combines changes from two branches.
-Preserves the original commit history.
+Keeps the original commit history.
 Usually creates a new merge commit.
-Does not rewrite existing commits.
+
+Git Rebase:
+
+Moves your branch changes on top of another branch.
+Makes commit history clean and straight.
+Rewrites commits.
 
 Example:
+
+Git Merge:
 
 git checkout main
 git merge feature
-git rebase
-Moves commits from one branch onto another branch.
-Creates a cleaner, linear commit history.
-Rewrites commit history by creating new commits.
-Is useful for updating a feature branch before merging.
 
-Example:
+Git Rebase:
 
 git checkout feature
 git rebase main
-Key difference
-Git Merge	Git Rebase
-Preserves commit history	Rewrites commit history
-Usually creates a merge commit	Creates a linear history
-Safer for shared branches	Best for local feature branches
-Shows branch history	Makes history easier to read
 
-Important: Avoid rebasing commits that other developers are already using.
+Simple answer to remember:
 
-In simple words:
+Merge combines branches and keeps history. Rebase combines changes and makes history cleaner.
 
-Merge: Combines branches while preserving their history.
-Rebase: Reorganizes commits to create a cleaner history.
 2. Why does the project make main protected?
 
-The main branch is protected because it usually contains the stable, production-ready version of the project.
+The main branch contains the main working code of the project.
 
-Main reasons
-Prevent accidental changes: Developers cannot directly push unauthorized changes to main.
-Ensure code quality: Changes must go through a pull request (PR) and code review.
-Prevent bugs: Automated tests and CI/CD checks can be required before merging.
-Improve security: Only authorized developers can approve or merge changes.
-Maintain stability: Prevents accidental deletion or force-pushing that could damage the branch history.
-Example workflow
-git checkout -b feature-login
- 
-# Make changes
-git add .
-git commit -m "Add login feature"
- 
-git push origin feature-login
+We protect it because:
 
-Then:
+Nobody should accidentally change the main code.
+Developers should create a pull request before merging.
+Other developers can review the code.
+Tests should pass before merging.
+It keeps the project safe and stable.
 
+Simple example:
+
+If I want to add a login feature:
+
+Create a new branch.
+Write my code.
+Push my branch.
 Create a pull request.
-Request code review.
-Run automated tests.
-Merge into main after approval.
+After review and approval, merge into main.
 
-In simple words:
+Simple answer to remember:
 
-The main branch is protected to prevent accidental changes, maintain code quality, and ensure that only reviewed and tested code is merged.
+We protect main to avoid accidental changes and make sure only reviewed and tested code is added.
 
 3. What would you do if you accidentally committed a password?
 
-If I accidentally committed a password, I would immediately take the following steps.
+If I accidentally commit a password, I will:
 
-Step 1: Revoke or rotate the password
+Step 1: Change the password
 
-The first priority is to invalidate the exposed password, because it may already have been compromised.
+Immediately change or revoke the password because someone might have seen it.
 
-For example:
+Step 2: Remove the password from code
 
-Change the database password.
-Revoke exposed API keys.
-Update the credentials wherever they are used.
-Step 2: Remove the password from the code
+Instead of writing:
 
-Remove the hardcoded password.
+password = "12345"
 
-Before:
-
-DB_PASSWORD = "mypassword123"
-
-After:
+Use:
 
 import os
- 
-DB_PASSWORD = os.environ["DB_PASSWORD"]
+password = os.environ["DB_PASSWORD"]
 
-Store the password in an environment variable or a secret manager such as Azure Key Vault.
+Step 3: Remove it from Git history
 
-Step 3: Remove the password from Git history
+Removing it from the code is not enough because Git saves old commits.
 
-Simply deleting the password from the latest file is not enough because it remains in previous commits.
+I would use git-filter-repo to remove it from history, coordinating with my team if the code was shared.
 
-Use a tool such as git-filter-repo to remove sensitive information from Git history.
+Step 4: Prevent it from happening again
 
-If the repository is shared, coordinate with the team before rewriting history or force-pushing.
-
-Step 4: Prevent future mistakes
-
-Add sensitive files to .gitignore.
-
-Example:
+Add secret files to .gitignore:
 
 .env
-.env.local
 secrets.json
+ 
 
-Use secret-scanning tools such as:
+This prevents new, untracked secret files from being committed.
 
-GitHub Secret Scanning
-Gitleaks
-GitGuardian
-Step 5: Notify the team
+Step 5: Inform the team
 
-If the password was pushed to a remote repository:
+If the password was pushed to GitHub, inform the team and check for unauthorized access.
 
-Inform the team or security team.
-Check whether the exposed credential was used.
-Review relevant access logs.
-Update affected services.
+Simple answer to remember:
+
+If I accidentally commit a password, I will immediately change it, remove it from the code and Git history, inform my team, and use .gitignore to prevent future mistakes.
