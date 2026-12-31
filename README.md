@@ -8,7 +8,7 @@ Learning journal for Microsoft Fabric, Power BI, Azure, Git, and related data en
 
 Azure and Microsoft Fabric activation, screenshots, and setup notes.
 
-### [Day 02 - Learning Notes](days/day02/README.md)
+### [Day 02 - Resource GROUP](days/day02/README.md)
 
 Day 02 learning documentation.
 
