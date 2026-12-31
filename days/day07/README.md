@@ -158,3 +158,7 @@ For a production file-load process, also handle duplicate loads, schema validati
 - **File Load:** Bringing data into Bronze.
 - **Bronze tracking columns:** Remembering where, when, and how data arrived.
 - **`NotebookUtils.fs`:** Managing files inside Fabric.
+
+## Submission
+
+Day 07 is submitted for review.
