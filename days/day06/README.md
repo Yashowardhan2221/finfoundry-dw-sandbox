@@ -109,3 +109,7 @@ Mirroring was chosen because replication compute is free under design decision D
 | Current State | Latest value of each source row |
 | History Table | Stores previous events and status changes |
 | `application_status_history` | Tracks the application status journey |
+
+## Submission
+
+Day 06 is submitted for review.
